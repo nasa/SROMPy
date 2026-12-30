@@ -325,7 +325,7 @@ class Postprocessor:
 
         # Get CDFs for each size SROM.
         srom_cdfs = OrderedDict()
-        for m, srom in size2srom.iteritems():
+        for m, srom in size2srom.items():
             srom_cdfs[m] = srom.compute_cdf(x_grids)
 
         # targetCDFs = target.compute_CDF(x_grids)
@@ -352,14 +352,17 @@ class Postprocessor:
         for i in range(target._dim):
 
             variable = variable_names[i]
-            plot_name_ = plot_name + "_" + variable + ".pdf"
+            if plot_name is not None:
+                plot_name_ = plot_name + "_" + variable + ".pdf"
+                # Remove latex math symbol from plot name
+                plot_name_ = plot_name_.replace("$", "")
+            else:
+                plot_name_ = None
+
             if not cdf_y_label:
                 y_label = r'$F($' + variable + r'$)$'
             else:
                 y_label = "CDF"
-   
-            # Remove latex math symbol from plot name
-            plot_name_ = plot_name_.translate(None, "$")
 
             # ---------------------------------------------
             # PLOT THIS DIMENSION:
@@ -482,7 +485,7 @@ class Postprocessor:
             if plot_name is not None:
                 plot_name_ = plot_name + "_" + variable + ".pdf"
                 # Remove latex math symbol from plot name.
-                plot_name_ = plot_name_.translate(None, "$")
+                plot_name_ = plot_name_.replace("$", "")
             else:
                 plot_name_ = None
 

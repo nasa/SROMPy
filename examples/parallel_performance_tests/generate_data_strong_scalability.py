@@ -73,7 +73,7 @@ if num_test_samples not in performance_data:
 
 # Repeat performance data collection in order to smooth the chart lines.
 iteration_performance = []
-for i in xrange(10):
+for i in range(10):
 
     input_srom = SROM(20, 1)
 
