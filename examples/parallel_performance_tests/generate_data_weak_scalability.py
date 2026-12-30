@@ -60,14 +60,14 @@ performance_data['max_samples'] = max_samples
 performance_data['samples_step'] = samples_step
 
 test_results = []
-for num_test_samples in xrange(min_samples, max_samples, samples_step):
+for num_test_samples in range(min_samples, max_samples, samples_step):
 
     if comm.rank == 0:
         print('Optimizing with %s test samples...' % num_test_samples)
 
     # Repeat performance data collection in order to smooth the chart lines.
     iteration_performance = []
-    for i in xrange(10):
+    for i in range(10):
 
         input_srom = SROM(20, 1)
 

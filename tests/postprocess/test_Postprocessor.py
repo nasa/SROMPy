@@ -13,6 +13,7 @@
 # License for the specific language governing permissions and limitations
 # under the License.
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 import os
@@ -63,3 +64,42 @@ def initialized_srom(valid_srom):
 #
 #     with pytest.raises(TypeError):
 #         Postprocessor(initialized_srom, sample_random_vector)
+
+
+@pytest.fixture
+def no_display():
+    """Draw to a file only , so the tests do not need a screen."""
+    backend = plt.get_backend()
+    plt.switch_backend("Agg")
+    yield
+    plt.close("all")
+    plt.switch_backend(backend)
+
+
+@pytest.mark.parametrize("save_figure", [True, False])
+def test_compare_srom_cdfs(no_display, tmp_path, initialized_srom,
+                           sample_random_vector, save_figure):
+
+    Postprocessor.compare_srom_cdfs({10: initialized_srom},
+                                    sample_random_vector, variable="$x$",
+                                    plot_dir=str(tmp_path), show_figure=False,
+                                    save_figure=save_figure)
+
+    saved = [path.name for path in tmp_path.iterdir()]
+    assert saved == (["CDFscompare_x.pdf"] if save_figure else [])
+
+
+@pytest.mark.parametrize("save_figure", [True, False])
+def test_compare_random_variable_cdfs(no_display, tmp_path, initialized_srom,
+                                      sample_random_vector, save_figure):
+
+    postprocessor = Postprocessor(initialized_srom, sample_random_vector)
+    postprocessor.compare_random_variable_cdfs(sample_random_vector,
+                                               sample_random_vector,
+                                               variable="$x$",
+                                               plot_dir=str(tmp_path),
+                                               show_figure=False,
+                                               save_figure=save_figure)
+
+    saved = [path.name for path in tmp_path.iterdir()]
+    assert saved == (["CDFscompare_x.pdf"] if save_figure else [])
